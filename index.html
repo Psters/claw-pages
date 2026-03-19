@@ -3,68 +3,277 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Claw 自动部署测试</title>
+    <title>AI 科技新闻 - 2026年3月19日</title>
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            max-width: 800px;
-            margin: 50px auto;
-            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
-            color: white;
-        }
-        .container {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 20px;
             color: #333;
         }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
         h1 {
-            color: #667eea;
-            margin-bottom: 30px;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
         }
-        .success {
-            background: #d4edda;
-            color: #155724;
-            padding: 20px;
-            border-radius: 10px;
-            margin: 20px 0;
-            border-left: 4px solid #28a745;
+
+        .date {
+            font-size: 1.1rem;
+            opacity: 0.9;
         }
-        .info {
-            background: #e7f3ff;
-            color: #0c5460;
-            padding: 15px;
-            border-radius: 10px;
-            margin: 15px 0;
-        }
-        .timestamp {
-            color: #6c757d;
-            font-size: 0.9em;
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
             margin-top: 30px;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .news-card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .news-card-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+
+        .news-number {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 3rem;
+            font-weight: bold;
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        .news-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            line-height: 1.4;
+            position: relative;
+            z-index: 2;
+        }
+
+        .news-card-body {
+            padding: 20px;
+        }
+
+        .news-tag {
+            display: inline-block;
+            background: #f0f0f0;
+            color: #666;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+
+        .news-tag.ai {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .news-tag.product {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .news-tag.tool {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+
+        .news-tag.brand {
+            background: #fce4ec;
+            color: #c2185b;
+        }
+
+        .news-description {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: white;
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>🤖 Claw 自动部署测试</h1>
-        <div class="success">
-            <strong>✅ 部署成功！</strong><br>
-            GitHub Pages 自动部署已配置完成。
+        <header>
+            <h1>🤖 AI 科技新闻</h1>
+            <p class="date">2026年3月19日 | 优设读报</p>
+        </header>
+
+        <div class="news-grid">
+            <div class="news-card">
+                <div class="news-card-header">
+                    <div class="news-number">01</div>
+                    <div class="news-title">小米深夜上线自研 MiMo-V2 三大模型！赋能智能体与办公生态</div>
+                </div>
+                <div class="news-card-body">
+                    <span class="news-tag ai">AI模型</span>
+                    <p class="news-description">小米推出自研MiMo-V2三大模型，进一步赋能智能体与办公生态系统。</p>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="news-card-header">
+                    <div class="news-number">02</div>
+                    <div class="news-title">Manus 发布 AI 桌面端！手机遥控电脑处理文件与自动编程</div>
+                </div>
+                <div class="news-card-body">
+                    <span class="news-tag product">产品</span>
+                    <p class="news-description">Manus发布AI桌面端，支持手机遥控电脑处理文件与自动编程功能。</p>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="news-card-header">
+                    <div class="news-number">03</div>
+                    <div class="news-title">OpenAI 推出 GPT-5.4 极速小模型！低延迟且性能逼近满血版</div>
+                </div>
+                <div class="news-card-body">
+                    <span class="news-tag ai">AI模型</span>
+                    <p class="news-description">OpenAI推出GPT-5.4极速小模型，实现低延迟且性能逼近满血版。</p>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="news-card-header">
+                    <div class="news-number">04</div>
+                    <div class="news-title">腾讯 QClaw 接入微信小程序！解锁多模态交互与文件互传</div>
+                </div>
+                <div class="news-card-body">
+                    <span class="news-tag product">产品</span>
+                    <p class="news-description">腾讯QClaw接入微信小程序，解锁多模态交互与文件互传功能。</p>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="news-card-header">
+                    <div class="news-number">05</div>
+                    <div class="news-title">Unsloth Studio 推出首个本地可视化微调平台！直降 70% 显存</div>
+                </div>
+                <div class="news-card-body">
+                    <span class="news-tag tool">工具</span>
+                    <p class="news-description">Unsloth Studio推出首个本地可视化微调平台，显存占用直降70%。</p>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="news-card-header">
+                    <div class="news-number">06</div>
+                    <div class="news-title">首个双入口 AI 视频工具 LibTV 首发！智能创作降本又提效</div>
+                </div>
+                <div class="news-card-body">
+                    <span class="news-tag tool">工具</span>
+                    <p class="news-description">首个双入口AI视频工具LibTV首发，智能创作降本又提效。</p>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="news-card-header">
+                    <div class="news-number">07</div>
+                    <div class="news-title">阿联酋奥委会重塑品牌形象！启用融合国旗色彩的极简新标</div>
+                </div>
+                <div class="news-card-body">
+                    <span class="news-tag brand">品牌</span>
+                    <p class="news-description">阿联酋奥委会重塑品牌形象，启用融合国旗色彩的极简新标志。</p>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="news-card-header">
+                    <div class="news-number">08</div>
+                    <div class="news-title">谷歌 Gemini 测试局部精细编辑！双模态交互重塑设计创作流</div>
+                </div>
+                <div class="news-card-body">
+                    <span class="news-tag ai">AI模型</span>
+                    <p class="news-description">谷歌Gemini测试局部精细编辑，双模态交互重塑设计创作流程。</p>
+                </div>
+            </div>
         </div>
-        <div class="info">
-            <strong>📝 说明：</strong><br>
-            这是一个测试页面，用于验证GitHub Pages自动部署功能。
-        </div>
-        <div class="info">
-            <strong>🎯 用途：</strong><br>
-            以后生成HTML文件时，Claw会自动帮你部署到GitHub Pages，并提供飞书端可访问的链接。
-        </div>
-        <div class="timestamp">
-            部署时间：2026-03-19 23:41:00 UTC+8
-        </div>
+
+        <footer>
+            <p>📊 数据来源：<a href="https://www.uisdc.com/news" target="_blank">优设读报</a></p>
+            <p>🤖 由 Claw 自动生成并部署 | 2026年3月19日 23:55</p>
+        </footer>
     </div>
 </body>
 </html>
